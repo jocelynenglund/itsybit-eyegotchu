@@ -13,12 +13,7 @@ public class App : Application
     {
         if (ApplicationLifetime is IClassicDesktopStyleApplicationLifetime desktop)
         {
-            // --fast: a minute lasts one second, with its own data, for trying it out.
-            var fast = desktop.Args?.Contains("--fast") == true;
-            var folder = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), fast ? "EyeGotchu-fast" : "EyeGotchu");
-            if (!fast) Autostart.MoveIn();
-            Storage.MoveIn(folder.Replace("EyeGotchu", "LookAway"), folder);
-            desktop.MainWindow = new WidgetWindow(new Storage(folder), TimeProvider.System, fast ? 1 : 60);
+            desktop.MainWindow = new WidgetWindow(new Storage(Program.Folder(desktop.Args ?? [])), TimeProvider.System, Program.Fast(desktop.Args ?? []) ? 1 : 60);
         }
         base.OnFrameworkInitializationCompleted();
     }
@@ -26,11 +21,17 @@ public class App : Application
 
 static class Program
 {
+    /// <summary>--fast: a minute lasts one second, with its own data, for trying it out.</summary>
+    public static bool Fast(string[] args) => args.Contains("--fast");
+    public static string Folder(string[] args) => Path.Combine(Data, Fast(args) ? "EyeGotchu-fast" : "EyeGotchu");
+    static string Data => Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData);
+
     [STAThread]
     static void Main(string[] args)
     {
-        // One widget is enough. The name is from when it was called Look away, so an old one counts too.
-        using var one = new Mutex(true, "itsybit-lookaway" + (args.Contains("--fast") ? "-fast" : ""), out var first);
-        if (first) AppBuilder.Configure<App>().UsePlatformDetect().StartWithClassicDesktopLifetime(args);
+        if (!Fast(args)) { Autostart.MoveIn(); Storage.MoveIn(Path.Combine(Data, "LookAway"), Folder(args)); }
+        // One widget is enough.
+        using var one = OneWindow.Open(Folder(args));
+        if (one is not null) AppBuilder.Configure<App>().UsePlatformDetect().StartWithClassicDesktopLifetime(args);
     }
 }
