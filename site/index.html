@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eye Gotchu · download</title>
+<meta name="description" content="A small floating sunset, in your browser or as an app for Windows and Linux. Every 20 minutes it asks you to rest your eyes on something far away.">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<style>
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#0f3039;color:#fff3df;font:17px/1.55 "Avenir Next",Avenir,Ubuntu,"Segoe UI",sans-serif}
+a{color:#ffd08a}
+.hero{background:linear-gradient(#3a3e74,#fa7a58);padding:clamp(28px,6vw,72px) 20px}
+.in{max-width:980px;margin:auto}
+.hero .in{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:36px;align-items:center}
+.hero img{width:min(100%,380px);aspect-ratio:1;border-radius:50%;justify-self:center;display:block;box-shadow:0 24px 50px -18px #1c1230}
+h1{font-size:clamp(44px,8vw,72px);line-height:1;margin:0 0 14px;letter-spacing:-.02em}
+h2{font-size:26px;line-height:1.2;margin:0 0 10px}
+img{height:auto}
+p{margin:0 0 14px;max-width:62ch}
+.lede{font-size:20px}
+.get{display:flex;flex-wrap:wrap;gap:12px;margin:24px 0 14px}
+.get a{display:block;padding:12px 22px;border-radius:14px;background:#0f3039;color:#fff3df;text-decoration:none;font-weight:700}
+.get a:hover{background:#17434f}
+.get small{display:block;font-weight:400;font-size:14px;color:#d9d5c9}
+:focus-visible{outline:3px solid #ffd25e;outline-offset:3px}
+main{padding:clamp(32px,5vw,56px) 20px 64px}
+main .in{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(340px,100%),1fr));gap:40px 56px}
+ul,ol{margin:0;padding-left:1.2em}li{margin-bottom:8px}
+.themes{display:flex;gap:16px;margin-top:18px}
+.themes figure{margin:0;flex:1;max-width:130px;text-align:center;font-size:15px}
+.themes img{width:100%;border-radius:50%;display:block;margin-bottom:6px}
+code{font:14px/1.5 ui-monospace,monospace;overflow-wrap:anywhere;background:#0a242b;border-radius:5px;padding:2px 6px}
+.sums{grid-column:1/-1;font-size:14px;color:#b9cfd0}
+</style>
+</head>
+<body>
+<header class="hero"><div class="in">
+  <div>
+    <h1>Eye Gotchu</h1>
+    <p class="lede">A small sunset that floats on your desktop. Every 20 minutes the sun reaches the sea, and it asks you to rest your eyes on something far away for 20 seconds. A sound calls you back.</p>
+    <div class="get">
+      <a href="web/">Use it in your browser<small>Any computer, nothing to install</small></a>
+      <a href="eyegotchu-linux-x64.tar.gz?v=@VERSION@">Linux<small>64-bit Intel or AMD, @LINSIZE@ MB</small></a>
+      <a href="eyegotchu-@VERSION@-windows.zip">Windows<small>A zip, nothing to install, @WINSIZE@ MB</small></a>
+    </div>
+    <p>Version @VERSION@, early access. Free, no account.</p>
+  </div>
+  <img src="sea.png" width="420" height="420" alt="The widget during a break: a sun setting into the sea beside a lighthouse, the number 20 and the words Look far away.">
+</div></header>
+<main><div class="in">
+  <section>
+    <h2>Living with it</h2>
+    <ul>
+      <li>Drag it anywhere. It stays on top and remembers its spot.</li>
+      <li>Double-click to shrink it to a tiny see-through dot, and again to bring it back.</li>
+      <li>Right-click to pause, look away right now, change the times or the sound, set quiet hours, or start it when you log in.</li>
+      <li>If the computer has been asleep or the screen locked, nobody gets reminded, and the countdown starts over when you come back.</li>
+    </ul>
+  </section>
+  <section>
+    <h2>Pick your view</h2>
+    <p>Three themes, or your own picture with the time as a ring around it.</p>
+    <div class="themes">
+      <figure><img src="sea.png" alt="" width="420" height="420">Sea</figure>
+      <figure><img src="mountains.png" alt="" width="420" height="420">Mountains</figure>
+      <figure><img src="plain.png" alt="" width="420" height="420">Plain</figure>
+    </div>
+  </section>
+  <section>
+    <h2>On Windows</h2>
+    <p>Unpack the whole zip and open <code>EyeGotchu.exe</code>. Windows will probably warn that it doesn't know who made it, because we haven't bought a certificate. If your virus scanner names a virus, don't run it.</p>
+    <p>Eye Gotchu used to be called Look away. If you still have its old installer, <code>LookAway-Setup.exe</code>, delete it: a virus scanner warned about it on 28 December 2026.</p>
+  </section>
+  <section>
+    <h2>On a Mac, or anything else</h2>
+    <p><a href="web/">Use it in your browser</a>. In Chrome or Edge, press Float it and the sunset pops out into a small window that stays on top. Keep the browser tab open behind it.</p>
+  </section>
+  <section>
+    <h2>Installing on Linux</h2>
+    <ol>
+      <li>Unpack it: <code>tar xf eyegotchu-linux-x64.tar.gz</code></li>
+      <li>Install it: <code>./eyegotchu/install.sh</code></li>
+      <li>Open Eye Gotchu from your app menu.</li>
+    </ol>
+    <p style="margin-top:12px">No sudo needed. Tried on Ubuntu 24.04 with GNOME. <code>install.sh --remove</code> takes it away again.</p>
+  </section>
+  <section>
+    <h2>Your data stays home</h2>
+    <p>Your breaks, settings and picture are kept in a folder on your computer. The browser version keeps them in your browser. The app never goes online, so it doesn't update itself either: come back here for new versions.</p>
+  </section>
+  <section>
+    <h2>From the same workshop</h2>
+    <p>Eye Gotchu is one of the boxes on <a href="https://apps.itsybit.se/">the itsyBIT software shelf</a>.</p>
+  </section>
+  <p class="sums">SHA-256, to check your download:<br>eyegotchu-linux-x64.tar.gz <code>@LINSUM@</code><br>eyegotchu-@VERSION@-windows.zip <code>@WINSUM@</code></p>
+</div></main>
+</body>
+</html>

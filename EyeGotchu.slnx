@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/EyeGotchu/EyeGotchu.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/EyeGotchu.Tests/EyeGotchu.Tests.csproj" />
+  </Folder>
+</Solution>

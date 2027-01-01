@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Eye Gotchu</title>
+<meta name="description" content="Every 20 minutes, a reminder to rest your eyes on something far away.">
+<meta name="theme-color" content="#0f3039">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-phase="idle">
+<svg class="view" viewBox="0 0 1200 600" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop class="hi" offset="0"/><stop class="lo" offset=".8"/></linearGradient>
+    <linearGradient id="glow" x1="1" x2="0"><stop offset="0" stop-color="#ffe9a8" stop-opacity=".9"/><stop offset="1" stop-color="#ffe9a8" stop-opacity="0"/></linearGradient>
+    <clipPath id="above"><path d="M0-400h1200v860H0z"/></clipPath>
+  </defs>
+  <path fill="url(#sky)" d="M0-400h1200V600H0z"/>
+  <g clip-path="url(#above)"><circle id="sun" cx="600" cy="130" r="62"/></g>
+  <path class="far" d="M0 460V432c90-22 170-34 260-20 70 11 110 32 190 48z"/>
+  <path class="sea" d="M0 460h1200v140H0z"/>
+  <g class="glint"><path d="M540 476h120M556 494h88M530 514h140M566 536h68"/></g>
+  <path class="far" d="M1200 462H800c60-10 92-40 150-44 90-7 170-16 250-6z"/>
+  <path id="beam" d="M968 353 420 270v96z"/>
+  <path class="tower" d="M957 420l5-58h14l5 58z"/><path class="lamp" d="M962 345h14v15h-14z"/><path class="tower" d="M959 345l10-10 10 10z"/>
+  <path class="near" d="M0 600V548c150-34 270-28 420-4 210 34 420 28 780-18v74z"/>
+</svg>
+<main>
+  <p id="say" role="status">Your eyes could use a horizon.</p>
+  <p id="time" role="timer" aria-live="off">20:00</p>
+  <div class="go">
+    <button id="main" class="big" type="button">Start</button>
+    <button id="now" type="button">Look away now</button>
+    <button id="float" type="button" hidden>Float it</button>
+  </div>
+  <form id="rhythm">
+    <label for="minutes">Every</label>
+    <select id="minutes"><option>10</option><option>15</option><option selected>20</option><option>30</option><option>45</option><option>60</option></select>
+    <span>minutes, for</span>
+    <select id="seconds" aria-label="Seconds to look away"><option selected>20</option><option>30</option><option>40</option><option>60</option></select>
+    <span>seconds</span>
+    <label class="check"><input id="sound" type="checkbox" checked> Sound</label>
+  </form>
+  <p id="note"></p>
+  <p class="app">Eye Gotchu is also <a href="../">an app for Windows and Linux</a>. Everything stays in this browser.</p>
+</main>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

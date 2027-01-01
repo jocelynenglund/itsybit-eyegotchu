@@ -1,0 +1,36 @@
+:root{color-scheme:dark;--ground:#0f3039;--ink:#fff3df;--sun:#ffd25e;--hi:#7cc4d8;--lo:#fbe6b5;--sea:#3f8f9c;--far:#5f9d9a}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--ground);color:var(--ink);font:17px/1.5 "Avenir Next",Avenir,"Nunito Sans",Ubuntu,"Segoe UI",sans-serif;display:grid;grid-template-rows:minmax(150px,1fr) auto}
+.view{width:100%;height:100%;display:block}
+.hi{stop-color:var(--hi)}.lo{stop-color:var(--lo)}
+#sun{fill:var(--sun)}.sea{fill:var(--sea)}.far{fill:var(--far)}.near{fill:var(--ground)}
+.glint{stroke:var(--sun);stroke-width:5;stroke-linecap:round;opacity:.75}
+.tower{fill:#fff3df}.lamp{fill:#ffb347}#beam{fill:url(#glow);opacity:0;transition:opacity 1s}
+[data-phase=away] #beam{opacity:.8}
+main{padding:0 max(20px,env(safe-area-inset-left)) max(28px,env(safe-area-inset-bottom));text-align:center}
+p{margin:0}
+#say{font-size:clamp(20px,3vw,28px);line-height:1.25;text-wrap:balance}
+#time{font-size:clamp(84px,17vmin,168px);font-weight:700;line-height:1.05;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.go{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin:10px 0 22px}
+button,select{font:inherit;color:inherit;min-height:46px;border-radius:23px;border:2px solid #4f7c84;background:transparent;cursor:pointer}
+button{padding:0 22px}
+button:hover,select:hover{border-color:var(--ink)}
+.big{background:#ff7a4d;border-color:#ff7a4d;color:#26100a;font-weight:700;min-width:130px}
+select{padding:0 10px;background:var(--ground)}
+:focus-visible{outline:3px solid #ffd25e;outline-offset:3px}
+form{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px}
+.check{display:flex;align-items:center;gap:8px;min-height:46px;margin-left:14px;cursor:pointer}
+.check input{width:20px;height:20px;accent-color:#ff7a4d}
+#note{margin-top:12px;font-size:15px;color:#b9cfd0;min-height:1.5em}
+[data-phase=away] form{visibility:hidden}
+#log{position:fixed;left:12px;bottom:12px;max-width:min(420px,90vw);background:#faf6ea;color:#222;font:12px/1.5 monospace;border-radius:8px;padding:6px 10px;text-align:left}
+#log summary{cursor:pointer}#log pre{max-height:40vh;overflow:auto;margin:6px 0}
+.app{font-size:15px;color:#b9cfd0}.app a{color:#ffd08a}
+/* the little floating window */
+.float{grid-template-rows:1fr auto;overflow:hidden;cursor:pointer;border:0 solid #ff7a4d}
+.float main{padding:0 8px 12px}
+.float #time{font-size:min(30vw,30vh);line-height:1}
+.float #say{font-size:min(8vw,8vh,20px);min-height:1.25em}
+.float[data-phase=away]{border-width:8px}
+@media(max-width:480px){.check{margin-left:0}}
